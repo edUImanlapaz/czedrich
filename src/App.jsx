@@ -29,6 +29,24 @@ const projects = [
   { name: 'CW Home Depot', type: 'Commercial', location: 'Metro Manila', code: '03' },
 ]
 
+const partnerBrands = [
+  { name: 'AUX', image: '/partners/auxair.png' },
+  { name: 'Carrier', image: '/partners/carrier.png' },
+  { name: 'CHiQ', image: '/partners/chiq.png' },
+  { name: 'Condura', image: '/partners/condura.png' },
+  { name: 'Daikin', image: '/partners/daikin.jpg' },
+  { name: 'Everest', image: '/partners/everest.jpg' },
+  { name: 'Gree', image: '/partners/gree.jpg' },
+  { name: 'Kolin', image: '/partners/kolin.png' },
+  { name: 'Koppel', image: '/partners/koppel.png' },
+  { name: 'LG', image: '/partners/lg.png' },
+  { name: 'Mitsubishi Heavy Industries', image: '/partners/mitsubishi.png' },
+  { name: 'Panasonic', image: '/partners/panasonic.png' },
+  { name: 'Samsung', image: '/partners/samsung.png' },
+  { name: 'TCL', image: '/partners/tcl.jpg' },
+  { name: 'York', image: '/partners/york.jpg' },
+]
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -51,7 +69,6 @@ function App() {
             <a href="#partners" onClick={closeMenu}>Partners</a>
             <a href="#contact" onClick={closeMenu}>Contact</a>
           </nav>
-          <a className="nav-cta" href="tel:+639193868872"><Icon name="phone" size={18}/> Get a quote</a>
         </div>
       </header>
 
@@ -74,13 +91,9 @@ function App() {
               </div>
             </div>
 
-            <div className="hero-art" aria-label="Modern air conditioning system illustration">
+            <div className="hero-art" aria-label="Split-type air conditioning unit">
               <div className="art-sun"/>
-              <div className="unit">
-                <div className="unit-top"/>
-                <div className="unit-face"><span/><span/><span/><b/></div>
-                <div className="unit-glow"/>
-              </div>
+              <img className="unit" src="/air-conditioner.png" alt="Split-type air conditioner"/>
               <div className="art-card">
                 <span className="pulse"><Icon name="snow" size={18}/></span>
                 <div><small>System status</small><strong>Cool & efficient</strong></div>
@@ -161,10 +174,15 @@ function App() {
               <h2>Solutions powered by leading manufacturers.</h2>
             </div>
           </div>
-          <div className="brand-wall" aria-label="Partner brands">
-            {['DAIKIN','Carrier','AUX','Panasonic','KOPPEL','KOLIN','LG','CHiQ','Samsung','TCL','Everex','YORK','GREE','MITSUBISHI','Consura','Midea'].map((brand) => (
-              <span key={brand}>{brand}</span>
-            ))}
+          <div className="brand-carousel" aria-label="Partner brands">
+            <div className="brand-track">
+              <div className="brand-group">
+                {partnerBrands.map((brand) => <span key={brand.name}><img src={brand.image} alt={brand.name}/></span>)}
+              </div>
+              <div className="brand-group" aria-hidden="true">
+                {partnerBrands.map((brand) => <span key={brand.name}><img src={brand.image} alt=""/></span>)}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -177,7 +195,7 @@ function App() {
             </div>
             <div className="contact-actions">
               <a className="contact-action" href="tel:+639193868872"><span><Icon name="phone" size={22}/></span><div><small>Call us</small><strong>+63 919 386 8872</strong></div></a>
-              <a className="contact-action" href="mailto:czedrich5@gmail.com"><span><Icon name="mail" size={22}/></span><div><small>Email us</small><strong>czedrich05@gmail.com</strong></div></a>
+              <a className="contact-action" href="mailto:czedrich05@gmail.com"><span><Icon name="mail" size={22}/></span><div><small>Email us</small><strong>czedrich05@gmail.com</strong></div></a>
               <a className="contact-action" href="https://maps.google.com/?q=Las+Pinas+Philippines" target="_blank" rel="noreferrer"><span><Icon name="pin" size={22}/></span><div><small>Visit us</small><strong>Las Piñas, Philippines</strong></div></a>
             </div>
           </div>
