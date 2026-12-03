@@ -66,6 +66,7 @@ function App() {
             <a href="#about" onClick={closeMenu}>About</a>
             <a href="#services" onClick={closeMenu}>Services</a>
             <a href="#projects" onClick={closeMenu}>Projects</a>
+            <a href="#achievements" onClick={closeMenu}>Achievements</a>
             <a href="#partners" onClick={closeMenu}>Partners</a>
             <a href="#contact" onClick={closeMenu}>Contact</a>
           </nav>
@@ -164,6 +165,28 @@ function App() {
                 <h3>{project.name}</h3>
               </article>
             ))}
+          </div>
+        </section>
+
+        <section className="achievements section" id="achievements">
+          <div className="achievements-heading section-heading">
+            <p className="eyebrow dark"><span/> Recognition</p>
+            <h2>Recognized for growth and performance.</h2>
+            <p className="achievements-intro">CZEDRICH received Daikin's FY2024 Excellent Growth Award and First-Year Ten Million Peso Sales Award at the 2025 Dealers' Awarding.</p>
+          </div>
+          <div className="achievement-grid">
+            <article className="achievement-card">
+              <img src="/achievements/daikin-growth-award.jpg" alt="Daikin Excellent Growth Award trophy presented to CZEDRICH"/>
+              <div><small>Daikin Dealers' Awarding · FY2024</small><h3>Excellent Growth Award</h3></div>
+            </article>
+            <article className="achievement-card">
+              <img src="/achievements/daikin-sales-certificate.jpg" alt="Daikin certificate for CZEDRICH's First-Year Ten Million Peso Sales Award"/>
+              <div><small>Daikin Dealers' Awarding · 2025</small><h3>First-Year Ten Million Peso Sales Award</h3></div>
+            </article>
+            <article className="achievement-card">
+              <img src="/achievements/daikin-award-ceremony.jpg" alt="CZEDRICH receiving recognition on stage at the Daikin award ceremony"/>
+              <div><small>Solaire Resort · June 27, 2025</small><h3>Celebrating with Daikin</h3></div>
+            </article>
           </div>
         </section>
 
