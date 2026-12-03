@@ -24,9 +24,10 @@ const services = [
 ]
 
 const projects = [
-  { name: 'Bondoc Peninsula District Hospital', type: 'Healthcare', location: 'Quezon Province', code: '01' },
-  { name: 'Bureau of Customs', type: 'Government', location: 'Philippines', code: '02' },
-  { name: 'CW Home Depot', type: 'Commercial', location: 'Metro Manila', code: '03' },
+  { name: 'CW Home Depot', type: 'Commercial', image: '/projects/commercial.png' },
+  { name: 'Bureau of Customs', type: 'Government', image: '/projects/government.webp' },
+  { name: 'Bondoc Peninsula District Hospital', type: 'Healthcare', image: '/projects/healthcare.jpg' },
+  { name: 'Amherst Laboratories, Inc.', type: 'Pharmaceutical', image: '/projects/pharmaceutical.jpg' },
 ]
 
 const partnerBrands = [
@@ -153,16 +154,16 @@ function App() {
           <div className="projects-heading">
             <div className="section-heading">
               <p className="eyebrow dark"><span/> Accomplished projects</p>
-              <h2>Trusted across government, commercial and institutional sectors.</h2>
+              <h2>Trusted across commercial, government, healthcare and pharmaceutical sectors.</h2>
             </div>
             <a className="text-link" href="#contact">Discuss a project <Icon name="arrow" size={17}/></a>
           </div>
           <div className="project-grid">
             {projects.map((project) => (
-              <article className="project-card" key={project.name}>
-                <div className="project-visual"><span>{project.code}</span><div className="building-lines"/></div>
-                <div className="project-meta"><small>{project.type}</small><span>{project.location}</span></div>
-                <h3>{project.name}</h3>
+              <article className="project-item" key={project.name}>
+                <img src={project.image} alt={`${project.name} logo`} />
+                <h3>{project.type}</h3>
+                <p>{project.name}</p>
               </article>
             ))}
           </div>
@@ -217,7 +218,7 @@ function App() {
               <p>Tell us what you need. Our team will help you find the right air conditioning solution.</p>
             </div>
             <div className="contact-actions">
-              <a className="contact-action" href="tel:+639193868872"><span><Icon name="phone" size={22}/></span><div><small>Call us</small><strong>+63 919 386 8872</strong></div></a>
+              <a className="contact-action" href="tel:+63 926 468 5715 / +63 975 057 4524"><span><Icon name="phone" size={22}/></span><div><small>Call us</small><strong>+63 926 468 5715 / +63 975 057 4524</strong></div></a>
               <a className="contact-action" href="mailto:czedrich05@gmail.com"><span><Icon name="mail" size={22}/></span><div><small>Email us</small><strong>czedrich05@gmail.com</strong></div></a>
               <a className="contact-action" href="https://maps.google.com/?q=Las+Pinas+Philippines" target="_blank" rel="noreferrer"><span><Icon name="pin" size={22}/></span><div><small>Visit us</small><strong>Las Piñas, Philippines</strong></div></a>
             </div>
