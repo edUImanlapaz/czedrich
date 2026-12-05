@@ -50,8 +50,8 @@ const projects = [
 
 const processSteps = [
   { title: 'Customer Inquiry', text: 'Tell us about your air-conditioning needs, preferred service and project location.', icon: 'mail' },
-  { title: 'Site Inspection and Assessment', text: 'We review the site requirements to understand the scope and recommend a suitable approach.', icon: 'pin' },
   { title: 'Quotation and Approval', text: 'Receive a quotation for review. Work proceeds after the scope and quotation are approved.', icon: 'clipboard' },
+  { title: 'Site Inspection and Assessment', text: 'We review the site requirements to understand the scope and recommend a suitable approach.', icon: 'pin' },
   { title: 'Project Execution and Service Delivery', text: 'Our team carries out the agreed work and provides the requested service.', icon: 'check' },
 ]
 
@@ -69,7 +69,6 @@ const faqs = [
   { question: 'Do you accept large-scale commercial projects?', answer: 'CZEDRICH has listed commercial and institutional projects. Share your project scope and location to discuss requirements and suitability.' },
   { question: 'Do you offer air-conditioning maintenance?', answer: 'Yes. Maintenance and general cleaning are among the services offered. Contact the team to discuss your equipment and service needs.' },
   { question: 'Where are your branches located?', answer: 'The main office is in Las Piñas City, Metro Manila. Branches are in Catanauan, Tagkawayan and Gumaca, Quezon.' },
-  { question: 'How can customers request a quotation?', answer: 'Use the quotation form on this page or email czedrich05@gmail.com. Include your contact details, service needed and project location so the team can review your inquiry.' },
   { question: 'How can customers contact CZEDRICH?', answer: 'Call +63 926 468 5715 or +63 975 057 4524, or email czedrich05@gmail.com.' },
 ]
 
