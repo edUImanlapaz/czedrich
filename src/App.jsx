@@ -42,10 +42,16 @@ const services = [
 ]
 
 const projects = [
-  { name: 'CW Home Depot', type: 'Commercial', image: '/projects/commercial.png', imageAlt: 'CW Home Depot logo' },
-  { name: 'Bureau of Customs', type: 'Government', image: '/projects/government.webp', imageAlt: 'Bureau of Customs logo' },
-  { name: 'Bondoc Peninsula District Hospital', type: 'Healthcare', image: '/projects/healthcare.jpg', imageAlt: 'Bondoc Peninsula District Hospital logo' },
-  { name: 'Amherst Laboratories, Inc.', type: 'Pharmaceutical', image: '/projects/pharmaceutical.jpg', imageAlt: 'Amherst Laboratories, Inc. logo' },
+  { name: 'CW Home Depot', type: 'Commercial', image: '/projects/commercial.png', imageAlt: 'CW Home Depot logo', showInAll: true },
+  { name: 'BDO', type: 'Commercial', image: '/projects/bdo.webp', imageAlt: 'BDO logo' },
+  { name: 'Better Living Tile and Bath Center', type: 'Commercial', image: '/projects/betterliving.png', imageAlt: 'Better Living Tile and Bath Center logo' },
+  { name: 'Hen Lin', type: 'Commercial', image: '/projects/henlin.png', imageAlt: 'Hen Lin logo' },
+  { name: 'Bureau of Customs', type: 'Government', image: '/projects/government.webp', imageAlt: 'Bureau of Customs logo', showInAll: true },
+  { name: 'Department of Public Works and Highways', type: 'Government', image: '/projects/dpwhgovt.webp', imageAlt: 'Department of Public Works and Highways logo' },
+  { name: 'Land Transportation Office', type: 'Government', image: '/projects/ltowebp.webp', imageAlt: 'Land Transportation Office logo' },
+  { name: 'Bondoc Peninsula District Hospital', type: 'Healthcare', image: '/projects/healthcare.jpg', imageAlt: 'Bondoc Peninsula District Hospital logo', showInAll: true },
+  { name: 'New World Diagnostics', type: 'Healthcare', image: '/projects/nwd1.png', imageAlt: 'New World Diagnostics logo' },
+  { name: 'Amherst Laboratories, Inc.', type: 'Pharmaceutical', image: '/projects/pharmaceutical.jpg', imageAlt: 'Amherst Laboratories, Inc. logo', showInAll: true },
 ]
 
 const processSteps = [
@@ -165,7 +171,9 @@ function App() {
 
   const closeMenu = () => setMenuOpen(false)
   const categories = ['All', ...new Set(projects.map((project) => project.type))]
-  const filteredProjects = activeFilter === 'All' ? projects : projects.filter((project) => project.type === activeFilter)
+  const filteredProjects = activeFilter === 'All'
+    ? projects.filter((project) => project.showInAll)
+    : projects.filter((project) => project.type === activeFilter)
   const yearsOfExperience = new Date().getFullYear() - ESTABLISHED_YEAR
 
   useEffect(() => {
