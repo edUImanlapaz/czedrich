@@ -141,13 +141,18 @@
 .coverage-heading { max-width:740px; margin-bottom:32px; }
 .coverage-heading > p:last-child { margin:18px 0 0; color:var(--muted); line-height:1.7; }
 .location-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
-.location-card { min-height:190px; padding:22px; border:1px solid var(--line); position:relative; overflow:hidden; transition:transform .25s,box-shadow .25s; }
+.location-card { min-height:190px; padding:22px; border:1px solid var(--line); position:relative; overflow:hidden; display:flex; flex-direction:column; transition:transform .25s,box-shadow .25s; }
 .location-card:hover { transform:translateY(-4px); box-shadow:0 14px 32px rgba(11,42,85,.09); }
 .location-marker { width:42px; height:42px; display:grid; place-items:center; border-radius:50%; background:var(--sky); color:var(--orange); }
 .location-label { display:block; margin-top:16px; color:var(--blue); font-size:9px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; }
 .location-card h3 { margin:7px 0 4px; color:var(--ink); font-size:18px; }
 .location-card p { margin:0; color:var(--muted); font-size:13px; }
 .location-card small { display:block; margin-top:11px; color:var(--muted); font-size:11px; line-height:1.5; }
+.location-address { display:block; margin-top:9px; margin-bottom:14px; color:var(--muted); font-size:12px; font-style:normal; line-height:1.5; }
+.location-map { width:100%; aspect-ratio:16 / 10; margin-top:auto; overflow:hidden; background:var(--sky); }
+.location-map iframe { width:100%; height:100%; border:0; }
+.location-map-link { display:inline-block; margin-top:10px; color:var(--blue); font-size:12px; font-weight:750; text-decoration:none; }
+.location-map-link:hover { text-decoration:underline; }
 .location-pulse { position:absolute; top:34px; right:29px; width:10px; height:10px; border-radius:50%; background:var(--orange); }
 .location-pulse::after { content:''; position:absolute; inset:-5px; border:1px solid var(--orange); border-radius:50%; animation:location-pulse 2s infinite; }
 @keyframes location-pulse { 0% { transform:scale(.6); opacity:.7; } 100% { transform:scale(2.2); opacity:0; } }

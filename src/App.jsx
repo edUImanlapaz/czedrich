@@ -62,10 +62,10 @@ const processSteps = [
 ]
 
 const locations = [
-  { name: 'Las Piñas City', region: 'Metro Manila', label: 'Main Office', description: 'Main office for Metro Manila inquiries.' },
-  { name: 'Catanauan', region: 'Quezon', label: 'Branch', description: 'Quezon Province branch. Contact us for service availability.' },
-  { name: 'Tagkawayan', region: 'Quezon', label: 'Branch', description: 'Quezon Province branch. Contact us for service availability.' },
-  { name: 'Gumaca', region: 'Quezon', label: 'Branch', description: 'Quezon Province branch. Contact us for service availability.' },
+  { name: 'Las Piñas City', region: 'Metro Manila', label: 'Main Office', address: '16 St. Anthony, Pulanglupa 1, Las Piñas, Metro Manila', description: 'Main office for Metro Manila inquiries.' },
+  { name: 'Catanauan', region: 'Quezon', label: 'Branch', address: 'Brgy. 04, Catanauan, Quezon', description: 'Quezon Province branch. Contact us for service availability.' },
+  { name: 'Tagkawayan', region: 'Quezon', label: 'Branch', address: 'Andaya Highway, Brgy. Sta. Cecilia, Tagkawayan, Quezon', description: 'Quezon Province branch. Contact us for service availability.' },
+  { name: 'Gumaca', region: 'Quezon', label: 'Branch', address: 'Zone 4, Brgy. Mabini, Gumaca, Quezon', description: 'Quezon Province branch. Contact us for service availability.' },
 ]
 
 const faqs = [
@@ -342,6 +342,18 @@ function App() {
               <h3>{location.name}</h3>
               <p>{location.region}</p>
               <small>{location.description}</small>
+              {location.address && <>
+                <address className="location-address">{location.address}</address>
+                <div className="location-map">
+                  <iframe
+                    title={`${location.name} ${location.label.toLowerCase()} map`}
+                    src={`https://www.google.com/maps?q=${encodeURIComponent(location.address)}&output=embed`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+                <a className="location-map-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.address)}`} target="_blank" rel="noreferrer">Open in Google Maps</a>
+              </>}
               <span className="location-pulse" aria-hidden="true"/>
             </article>)}
           </div>
@@ -423,6 +435,7 @@ function App() {
             </div>
           </div>
         </section>
+
 
         <section className="contact section" id="contact" aria-labelledby="contact-title">
           <div className="contact-card">
