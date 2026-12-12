@@ -1,16 +1,85 @@
-# React + Vite
+# CZEDRICH Airconditioning Services
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Informational business website for CZEDRICH Airconditioning Services, built with React and Vite.
 
-Currently, two official plugins are available:
+## Technology stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19
+- Vite 8
+- CSS
+- ESLint
 
-## React Compiler
+The project is a single-page website and does not require a backend or database.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Project structure
 
-## Expanding the ESLint configuration
+```text
+czedrich/
+├── public/
+│   ├── achievements/
+│   ├── partners/
+│   └── projects/
+├── src/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   ├── main.jsx
+│   └── assets/
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── eslint.config.js
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Main source files
+
+- `src/main.jsx` — React entry point.
+- `src/App.jsx` — Page sections, business data, navigation, and interactive UI.
+- `src/App.css` — Page layout and component styles.
+- `src/index.css` — Global document defaults.
+- `public/` — Images, logos, achievement media, partner logos, project media, and the company profile PDF.
+
+## Installation
+
+Use Node.js 20.19 or newer, or Node.js 22.12 or newer.
+
+```bash
+npm install
+```
+
+## Local development
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+## Build
+
+```bash
+npm run build
+```
+
+The production output is written to `dist/`.
+
+## Preview the production build
+
+```bash
+npm run preview
+```
+
+## Lint
+
+```bash
+npm run lint
+```
+
+## Deployment
+
+The project is configured for Vite deployment on Vercel:
+
+1. Set the build command to `npm run build`.
+2. Set the output directory to `dist`.
+3. Deploy the `main` branch.
